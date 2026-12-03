@@ -4,7 +4,7 @@
 FROM python:3.11-bookworm
 
 RUN apt-get update \
- && apt-get install -y freetds-dev build-essential python3-dev pkg-config gcc \
+ && apt-get install -y --no-install-recommends build-essential freetds-dev gcc pkg-config python3-dev \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
