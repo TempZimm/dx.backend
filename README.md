@@ -7,6 +7,7 @@ This repo has the same `make` commands as the other DX repos, which [infra.dx](h
 | Command | What it does |
 |---|---|
 | `make setup` | Create a Python 3.11 virtualenv in `.venv` with the requirements (uses [uv](https://docs.astral.sh/uv/) if you have it), create `.env` from `.env.example` |
+| `make lock` | After changing `requirements.in`, pin every package in `requirements.txt` with its hashes (needs uv) |
 | `make dev` | Run the backend on http://localhost:4004, reloading on changes |
 | `make build` | Build the Docker image, as CI does |
 | `make logs` | Follow `logging/backend.log` |

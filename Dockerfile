@@ -3,15 +3,17 @@
 # Debian 12 (bookworm): bullseye is end-of-life and its packages no longer install.
 FROM python:3.11-bookworm
 
-RUN apt-get update \
- && apt-get install -y --no-install-recommends build-essential freetds-dev gcc pkg-config python3-dev \
- && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
-# Dependencies first, so code changes don't reinstall them.
+# Dependencies first, so code changes don't reinstall them. requirements.txt
+# pins every package with its hashes (`make lock`), and pip installs prebuilt
+# wheels only. The packages after --no-binary publish only source code, so pip
+# runs their setup scripts to build them: add one there only after checking on
+# PyPI that it has no wheel.
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --require-hashes --only-binary :all: \
+      --no-binary docopt,libhxl,linear-tsv,odfpy,pysolr,python-io-wrapper,ratelimit,rb-core-backend,unicodecsv \
+      -r requirements.txt
 
 COPY . .
 
