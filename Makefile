@@ -24,7 +24,7 @@ setup: ## Create a Python 3.11 virtualenv in .venv with the dependencies, create
 
 lock: ## Pin every dependency in requirements.txt with its hashes, from requirements.in
 	@command -v uv >/dev/null || { echo "make lock needs uv: https://docs.astral.sh/uv/" >&2; exit 1; }
-	uv pip compile --quiet requirements.in --universal --python-version $(PYTHON) --generate-hashes -o requirements.txt
+	uv pip compile --quiet requirements.in --universal --python-version=$(PYTHON) --generate-hashes --output-file=requirements.txt
 
 dev: ## Run the backend on http://localhost:4004, reloading on changes
 	@[ -x $(VENV)/bin/flask ] || { echo "No virtualenv yet: run make setup." >&2; exit 1; }
