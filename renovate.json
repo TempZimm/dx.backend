@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>TempZimm/renovate-config", "local>TempZimm/renovate-config:dx"],
+  "forkProcessing": "enabled",
+  "pip-compile": {
+    "description": "requirements.txt is a hashed lock made by `make lock` (uv pip compile) from requirements.in.",
+    "managerFilePatterns": ["/(^|/)requirements\\.txt$/"]
+  },
+  "pip_requirements": {
+    "description": "pip-compile updates requirements.in and the lock together.",
+    "enabled": false
+  }
+}
