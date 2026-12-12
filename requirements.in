@@ -46,7 +46,7 @@ oracledb==1.4.0  # Oracle connection
 
 # URL connection
 requests==2.32.5
-urllib3==1.26.20
+urllib3==2.8.0
 
 # Server hosting
 gunicorn==23.0.0
