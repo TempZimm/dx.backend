@@ -27,7 +27,7 @@ numpy==1.25.2
 pysolr==3.9.0
 
 # database connection
-pymongo==4.15.4
+pymongo==4.18.3
 
 # Dataset type processing
 python-magic==0.4.27  # File type detection
