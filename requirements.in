@@ -31,7 +31,7 @@ pymongo==4.15.4
 
 # Dataset type processing
 python-magic==0.4.27  # File type detection
-lxml==4.9.3  # xml processing
+lxml==6.1.0  # xml processing
 SQLAlchemy==2.0.44  # Database connection
 pyarrow==14.0.1  # alternative file extensions
 pyreadstat==1.2.3  # .sav files
