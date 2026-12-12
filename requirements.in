@@ -2,7 +2,7 @@
 Flask==2.3.2
 
 # Project management
-python-dotenv==1.0.0
+python-dotenv==1.2.2
 flake8==6.0.0
 isort==5.12.0
 pre-commit==4.5.1
